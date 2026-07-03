@@ -1,0 +1,405 @@
+:root {
+  --bg: #12141a;
+  --panel: #1a1d26;
+  --panel-2: #222633;
+  --text: #e8eaf0;
+  --muted: #9aa1b3;
+  --accent: #4f9cf9;
+  --ok: #3ecf8e;
+  --warn: #f5b942;
+  --bad: #f4574d;
+  --border: #2c3140;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+#app {
+  display: flex;
+  height: 100%;
+}
+
+#sidebar {
+  width: 360px;
+  min-width: 300px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+#sidebar header {
+  padding: 16px 16px 10px;
+}
+
+#sidebar h1 {
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+#tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 9px 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.panel {
+  display: none;
+  padding: 14px 16px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel.active {
+  display: flex;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.hint strong {
+  color: var(--text);
+}
+
+#searchForm {
+  display: flex;
+  gap: 8px;
+}
+
+#searchInput {
+  flex: 1;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 9px 10px;
+  font-size: 0.9rem;
+}
+
+#searchInput:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+#searchBtn,
+#gnssBtn,
+#routeClear {
+  background: var(--accent);
+  color: #0b1220;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+#searchBtn:disabled,
+#gnssBtn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#routeClear {
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+}
+
+/* result cards */
+.card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.card .src {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.card .coords {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.card.missing {
+  opacity: 0.6;
+}
+
+.verdict {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.verdict small {
+  display: block;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.65);
+  margin-top: 2px;
+}
+
+.verdict.ok {
+  background: var(--ok);
+  color: #06281a;
+}
+
+.verdict.warn {
+  background: var(--warn);
+  color: #33260a;
+}
+
+.verdict.bad {
+  background: var(--bad);
+  color: #330b08;
+}
+
+.placeholder {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.route-points {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  min-width: 18px;
+  text-align: center;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 1px 4px;
+  color: #fff;
+}
+
+.badge.a {
+  background: #4f9cf9;
+}
+
+.badge.b {
+  background: #f4574d;
+}
+
+#geocodeResults,
+#reverseResults,
+#routeResults,
+#gnssResults {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+table.compare td,
+table.compare th {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+table.compare th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#sidebar footer {
+  margin-top: auto;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+#map {
+  flex: 1;
+  height: 100%;
+  background: #0c0d11;
+}
+
+button.mini {
+  background: var(--panel-2);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+button.mini:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+canvas.profile {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* OSM x-ray slider control */
+.xray-control {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 0.78rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.xray-control label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.xray-control #xrayVal {
+  color: var(--accent);
+}
+
+.xray-control input[type="range"] {
+  width: 150px;
+  accent-color: var(--accent);
+}
+
+/* toast */
+#verdictToast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.3s ease;
+}
+
+#verdictToast.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#verdictToast.ok {
+  background: var(--ok);
+  color: #06281a;
+}
+
+#verdictToast.warn {
+  background: var(--warn);
+  color: #33260a;
+}
+
+#verdictToast.bad {
+  background: var(--bad);
+  color: #330b08;
+}
+
+/* leaflet dark-ish chrome */
+.leaflet-control-layers,
+.leaflet-bar a {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.leaflet-bar a:hover {
+  background: var(--panel-2);
+}
+
+.leaflet-control-layers-expanded {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  #app {
+    flex-direction: column;
+  }
+
+  #sidebar {
+    width: 100%;
+    max-height: 46%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}

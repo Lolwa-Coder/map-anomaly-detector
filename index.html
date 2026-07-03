@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map Anomaly Detector — cross-checking Google Maps</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header>
+        <h1>Map Anomaly Detector</h1>
+        <p class="tagline">
+          Cross-checks Google Maps against independent mapping APIs and flags
+          where they disagree.
+        </p>
+      </header>
+
+      <nav id="tabs">
+        <button class="tab active" data-tab="geocode">Geocode</button>
+        <button class="tab" data-tab="reverse">Reverse</button>
+        <button class="tab" data-tab="route">Route</button>
+        <button class="tab" data-tab="gnss">Live GNSS</button>
+      </nav>
+
+      <!-- ============ Geocode cross-check ============ -->
+      <section class="panel active" id="panel-geocode">
+        <p class="hint">
+          Searches the same place on several independent geocoders and measures
+          how far apart their answers are. Switch the base map to
+          <strong>Google</strong> to see whether Google's pin agrees.
+        </p>
+        <form id="searchForm">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="e.g. India Gate, New Delhi"
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn">Cross-check</button>
+        </form>
+        <div id="geocodeResults"></div>
+      </section>
+
+      <!-- ============ Reverse geocode check ============ -->
+      <section class="panel" id="panel-reverse">
+        <p class="hint">
+          Click anywhere on the map. The same coordinate is reverse-geocoded by
+          two independent services — if they name different places, the map
+          data is suspect there.
+        </p>
+        <div id="reverseResults" class="placeholder">Click the map…</div>
+      </section>
+
+      <!-- ============ Routing cross-check ============ -->
+      <section class="panel" id="panel-route">
+        <p class="hint">
+          Click the map twice to set <span class="badge a">A</span> and
+          <span class="badge b">B</span>. The route is computed by two
+          independent engines (OSRM &amp; Valhalla, both on OSM data). Large
+          disagreement in distance or ETA marks a network anomaly. Then
+          analyze the <strong>terrain profile</strong>: the route is checked
+          against two independent elevation datasets, and improbably steep
+          grades expose misaligned road geometry.
+        </p>
+        <div class="route-points">
+          <div>A: <span id="routeA">—</span></div>
+          <div>B: <span id="routeB">—</span></div>
+          <button id="routeClear" type="button">Reset</button>
+        </div>
+        <div id="routeResults"></div>
+      </section>
+
+      <!-- ============ Live GNSS / NavIC ============ -->
+      <section class="panel" id="panel-gnss">
+        <p class="hint">
+          Uses your device's live GNSS fix (phones with NavIC-capable chipsets
+          — most recent Indian-market Snapdragon/MediaTek devices — fuse
+          NavIC + GPS + GLONASS automatically). Your true position is plotted
+          and reverse-checked against the map providers.
+        </p>
+        <button id="gnssBtn" type="button">Start live tracking</button>
+        <div id="gnssResults"></div>
+      </section>
+
+      <footer>
+        <p>
+          Sources: OSM Nominatim · Photon · Open-Meteo/GeoNames · BigDataCloud
+          · OSRM · Valhalla · Open-Meteo Elevation (Copernicus DEM) ·
+          Open-Elevation (SRTM) · Google tiles (visual reference) · device
+          GNSS (NavIC/GPS)
+        </p>
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+    <div id="verdictToast" class="hidden"></div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="app.js"></script>
+</body>
+</html>
